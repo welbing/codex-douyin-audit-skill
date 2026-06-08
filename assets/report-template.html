@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PROJECT_NAME}}｜抖音发布前审核报告</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #1f2937;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --low: #168a53;
+      --medium: #b7791f;
+      --high: #c2410c;
+      --critical: #b42318;
+      --accent: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      gap: 24px;
+      align-items: stretch;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    h1 { margin: 0 0 12px; font-size: 30px; letter-spacing: 0; }
+    h2 { margin: 30px 0 14px; font-size: 20px; letter-spacing: 0; }
+    .meta { color: var(--muted); margin: 4px 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .badge { padding: 6px 10px; border-radius: 999px; background: #eef2f7; font-size: 13px; font-weight: 700; }
+    .risk-low { color: var(--low); background: #e9f7ef; }
+    .risk-medium { color: var(--medium); background: #fff7e6; }
+    .risk-high { color: var(--high); background: #fff1e8; }
+    .risk-critical { color: var(--critical); background: #fff0f0; }
+    .hero img, .shot img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; background: #f0f2f5; }
+    .panel { margin-top: 20px; padding: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    th { color: #344054; background: #f8fafc; font-weight: 800; }
+    td img { max-width: 180px; border-radius: 6px; border: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shot { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfe; }
+    .shot strong { display: block; margin-top: 8px; }
+    .checklist { columns: 2; padding-left: 20px; }
+    .checklist li { break-inside: avoid; margin-bottom: 8px; }
+    .mini { color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) {
+      .wrap { padding: 16px; }
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .checklist { columns: 1; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="meta">抖音发布前审核报告</p>
+        <h1>{{PROJECT_NAME}}</h1>
+        <p><strong>整体结论：</strong>{{SUMMARY}}</p>
+        <p><strong>优先修改：</strong>{{TOP_ACTION}}</p>
+        <div class="badges">
+          <span class="badge {{RISK_CLASS}}">风险等级：{{RISK_LEVEL}}</span>
+          <span class="badge">发布建议：{{PUBLISH_ADVICE}}</span>
+          <span class="badge">材料完整度：{{MATERIALS}}</span>
+        </div>
+      </div>
+      <div>
+        <img src="{{HERO_IMAGE}}" alt="关键截图">
+        <p class="mini">关键截图：{{HERO_CAPTION}}</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>命中风险点</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>时间码/位置</th>
+            <th>类型</th>
+            <th>风险等级</th>
+            <th>触发原因</th>
+            <th>建议处理</th>
+            <th>截图</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{RISK_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>截图证据</h2>
+      <div class="grid">
+        {{SCREENSHOT_BLOCKS}}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>文案风险</h2>
+      <table>
+        <thead>
+          <tr><th>原表达</th><th>位置</th><th>风险等级</th><th>原因</th><th>建议表达</th></tr>
+        </thead>
+        <tbody>
+          {{COPY_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>修改建议</h2>
+      {{EDIT_SUGGESTIONS}}
+    </section>
+
+    <section class="panel">
+      <h2>发布前检查清单</h2>
+      <ul class="checklist">
+        {{CHECKLIST_ITEMS}}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

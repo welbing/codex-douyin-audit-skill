@@ -1,7 +1,7 @@
 interface:
   display_name: "抖音审核"
-  short_description: "审核抖音视频和文案发布风险"
-  default_prompt: "使用 $douyin-audit 审核这个抖音视频、标题、简介、字幕和封面的发布风险。"
+  short_description: "审核抖音视频风险并生成 MD/HTML 报告"
+  default_prompt: "使用 $douyin-audit 审核这个抖音视频、标题、简介、字幕和封面的发布风险，并生成 Markdown 和 HTML 报告。"
 
 policy:
   allow_implicit_invocation: true

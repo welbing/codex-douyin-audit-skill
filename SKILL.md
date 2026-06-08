@@ -1,8 +1,8 @@
 ---
 name: douyin-audit
-description: 审核抖音视频、标题、简介、字幕、口播、封面和 AI/科技商业表达的发布风险；当用户要求检测抖音内容是否容易违规、限流、下架、触发人工审核，或需要过审修改建议时使用。
+description: 审核抖音视频、标题、简介、字幕、口播、封面和 AI/科技商业表达的发布风险；当用户要求检测抖音内容是否容易违规、限流、下架、触发人工审核，或需要输出 Markdown/HTML 审核报告、截图证据和过审修改建议时使用。
 metadata:
-  short-description: 抖音视频发布前风险审核
+  short-description: 抖音视频发布前风险审核与报告
 ---
 
 # 抖音审核
@@ -18,15 +18,28 @@ metadata:
 - “检测一下画面和文本有没有审核风险”
 - “这个视频容易限流/下架吗”
 - “给我发布前过审建议”
+- “导出一份审核报告 / HTML 报告 / MD 报告”
 
 ## 工作流
 
 1. 收集输入：视频路径、标题、简介、封面、字幕、口播转写、挂载信息、账号定位；缺失项在报告中标明“未提供”。
-2. 如果有视频路径，优先检查可用的视频信息、关键画面、音频/字幕/口播；如果只能审文本，就明确说明本次是文本审核。
+2. 如果有视频路径，优先检查视频信息、关键画面、音频/字幕/口播；如果只能审文本，就明确说明本次是文本审核。
 3. 阅读 `references/risk-taxonomy.md`，按风险库判断画面、口播、字幕、标题、简介和商业表达。
 4. 阅读 `references/report-template.md`，按固定结构输出审核报告。
-5. 默认先在回复中给结论摘要；当用户要求“交付文档”“导出报告”“做成 HTML/MD”或需要留档时，同时生成 Markdown 和 HTML 两份交付文件。
-6. 中风险和高风险必须给具体改法：替换文案、删句、剪掉时间段、打码、替换画面、增加“演示效果/案例复盘/不构成承诺”等说明。
+5. 当用户给出视频或要求交付文档时，默认生成两份文件：`audit-report.md` 和 `audit-report.html`。HTML 要能直接打开，包含截图证据和风险表。
+6. 如果能抽帧，截图放在报告目录的 `screenshots/` 下；Markdown 和 HTML 都用相对路径引用截图。
+7. 默认先在回复中给结论摘要，并附上生成文件路径。
+8. 中风险和高风险必须给具体改法：替换文案、删句、剪掉时间段、打码、替换画面、增加“演示效果/案例复盘/不构成承诺”等说明。
+
+## 报告交付标准
+
+完整交付必须同时包含 Markdown 和 HTML：
+
+- Markdown：适合归档、发给文案/剪辑修改，文件名建议为 `audit-report.md`。
+- HTML：适合浏览器查看和展示，文件名建议为 `audit-report.html`，使用内联 CSS，不依赖外部 CDN、构建工具或前端框架。
+- 截图：关键帧或封面截图放入 `screenshots/`，报告里以相对路径引用。
+- 固定表格列：`时间码/位置`、`类型`、`风险等级`、`触发原因`、`建议处理`、`截图`。
+- 必备章节：`整体结论`、`命中风险点`、`截图证据`、`文案风险`、`修改建议`、`发布前检查清单`、`最小修改清单`。
 
 ## 输出原则
 
@@ -39,8 +52,20 @@ metadata:
 - HTML 报告应做成可直接打开的静态页面，图片使用相对路径引用，不依赖外部 CDN、构建工具或前端框架。
 - 默认参考抖音开放平台《短视频创作者管理规范》及平台内容安全、营销诱导、低质原创度、特殊行业要求等方向。
 
+## 建议输出目录
+
+```text
+output/douyin-audit-reports/<项目名或视频名>/
+├─ audit-report.md
+├─ audit-report.html
+└─ screenshots/
+   ├─ 00-00-03.jpg
+   └─ ...
+```
+
 ## 参考资料
 
 - 风险库：`references/risk-taxonomy.md`
 - 报告模板：`references/report-template.md`
+- HTML 模板：`assets/report-template.html`
 - 官方规则参考：https://developer.open-douyin.com/m/docs/resource/zh-CN/mini-app/operation/platform-capabilities/video/video-creator-promote-mount-mgmt-spec
